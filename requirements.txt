@@ -1,0 +1,2 @@
+requests>=2.31
+# optional, installed by scripts/setup_jobspy.sh: python-jobspy
