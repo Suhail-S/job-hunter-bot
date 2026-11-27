@@ -1,0 +1,106 @@
+# Job hunter settings. Secrets (Telegram token, API keys) live in .env, not here.
+# Most of these can also be changed from Telegram (send "help" to the bot).
+
+[search]
+# A job is kept when its TITLE contains one of these (whole words, any case).
+titles = [
+  "data analyst", "data scientist", "data engineer", "data analytics", "data science",
+  "analytics engineer", "analytics", "business intelligence", "bi analyst", "bi developer",
+  "bi engineer", "power bi", "tableau", "product analyst", "business analyst",
+  "reporting analyst", "insights analyst", "data specialist", "data visualization",
+  # AI training (teaching and checking AI models) and AI jobs built on data
+  "ai trainer", "ai tutor", "ai training", "ai evaluator", "ai rater", "ai reviewer", "ai annotator", "ai data",
+  "data annotation", "data annotator", "data labeling", "data labelling", "data labeler", "model evaluation",
+  "llm", "prompt engineer", "generative ai", "genai", "machine learning", "ml engineer", "ai engineer",
+  "ai analyst", "ai specialist", "ai associate", "ai researcher", "ai developer", "nlp", "artificial intelligence",
+  # market and competitive intelligence, and collecting data from the web
+  "market intelligence", "competitive intelligence", "competitor intelligence", "business intelligence", "market research",
+  "market analyst", "market insights", "consumer insights", "customer insights", "competitor analysis", "competitive analysis",
+  "research analyst", "pricing analyst", "web scraping", "data scraping", "scraping", "scraper", "web crawler", "crawling",
+  "data mining", "data collection",
+]
+# ...and dropped when its title contains one of these.
+exclude = ["data entry", "data center", "data centre", "professor", "lecturer", "analytics trainer", "corporate trainer",
+           "postdoctoral", "postdoc", "voice actor", "teacher",
+           "language specialist", "language expert", "linguist", "translator", "transcriber"]   # language-expert gigs, not data work
+# Languages you speak: an "AI trainer" post for any other language (Zulu Language Specialist, Fluent Marathi Speaker) is skipped.
+languages = ["English", "Arabic"]
+
+# Search phrases typed into the sites that have a search box (LinkedIn, Indeed, Bayt, Himalayas, JSearch).
+# Each phrase costs one request per site, so keep the list short.
+queries = ["data analyst", "junior data analyst", "data scientist", "data engineer", "business intelligence", "ai trainer"]
+
+# Names that are one employer: a job posted under two of them is sent once.
+same_employer = [["bayut", "dubizzle", "empg"]]
+
+max_age_open_days = 120   # for jobs read from an employer's own careers system: listed there means still open
+max_age_days = 30    # ignore posts older than this
+max_per_run = 40     # most jobs sent per day; the rest wait for the next run
+
+[experience]
+# "junior" = entry-level search: skips senior titles and posts asking for more years than max_years.
+# "any" = no experience filter.
+level = "junior"
+max_years = 2            # a post asking for "3+ years" is skipped; "2+ years" or no number is kept
+# Titles with any of these words are skipped when level = "junior".
+senior_words = ["senior", "sr", "staff", "principal", "lead", "head", "director", "manager", "vp", "vice president",
+                "chief", "architect", "expert", "iii", "iv"]
+
+[location]
+# Jobs located here are always kept (on-site, hybrid or remote).
+home = ["uae", "u.a.e", "united arab emirates", "dubai", "abu dhabi", "sharjah", "ajman",
+        "ras al khaimah", "fujairah", "umm al quwain", "al ain", "emirates"]
+# Remote jobs are kept when their location is one of these (open to someone living in the UAE).
+open_to = ["worldwide", "anywhere", "global", "globally", "international", "all countries",
+           "any country", "any location", "emea", "mena", "middle east", "gcc", "gulf"]
+# true = also drop remote jobs that do not say where you must live. false = send them marked "check location".
+strict = false
+
+[schedule]
+time = "09:00"           # daily search, in the timezone below
+timezone = "Asia/Dubai"
+
+[sources]
+remoteok = true
+remotive = true
+weworkremotely = true
+arbeitnow = true
+jobicy = true
+himalayas = true
+hackernews = true        # the monthly "Who is hiring?" thread
+companies = true         # the career pages listed under [companies]
+jobspy = true            # LinkedIn, Indeed, Bayt (needs scripts/setup_jobspy.sh once)
+foundit = true           # Foundit Gulf (was Monster Gulf): UAE jobs, many relayed from LinkedIn, with the years asked
+workable = true          # every company hiring through Workable: UAE jobs and remote ones
+amazon = true            # Amazon's UAE openings, graduate and intern programmes included
+workingnomads = true     # remote board
+anywhere = true          # realworkfromanywhere.com: only jobs with no country limit
+tanqeeb = true           # Tanqeeb: UAE aggregator that also relays Naukri Gulf and others
+jsearch = true           # Google for Jobs via RapidAPI (needs RAPIDAPI_KEY in .env; free plan = 200 requests a month)
+
+[jobspy]
+sites = ["linkedin", "indeed", "bayt"]
+uae_location = "United Arab Emirates"
+remote_locations = []     # LinkedIn remote searches, e.g. ["Worldwide"]; off: the results were not really remote and each one uses up LinkedIn's request limit
+results_per_search = 25                    # LinkedIn: it blocks bigger or faster searches
+results_big = 100                          # Indeed and Bayt: no such limit, and Bayt gave 5x more matching jobs at 100 than at 25
+# Extra phrases searched on Indeed and Bayt only (each one found jobs the main phrases missed on 11/25).
+more_queries = ["business analyst", "reporting analyst", "power bi", "data intern", "machine learning", "ai engineer", "data annotation", "market intelligence", "market research analyst", "web scraping"]
+
+[jsearch]
+queries = ["junior data analyst in United Arab Emirates", "remote junior data analyst"]   # 2 a day = 60 requests a month
+
+[jobicy]
+tags = ["data", "analyst", "analytics", "ai", "machine learning"]
+
+# Career pages read directly. Add a company by its board name: the last part of its careers URL
+# (boards.greenhouse.io/NAME, jobs.lever.co/NAME, jobs.ashbyhq.com/NAME).
+[companies]
+greenhouse = ["careem", "gitlab", "canonical", "remotecom", "wikimedia", "mozilla", "elastic", "grafanalabs",
+              "fivetran", "okx", "bitgo", "wise", "datadog", "cloudflare", "databricks", "stripe", "coinbase", "duolingo",
+              # AI training and AI companies
+              "scaleai", "labelbox", "snorkelai", "invisibletech", "toloka", "appen", "prolific", "turing", "xai"]
+lever = ["binance", "crypto", "kraken"]
+smartrecruiters = ["DeliveryHero"]         # jobs.smartrecruiters.com/NAME · DeliveryHero = talabat's UAE openings
+ashby = ["deel", "oyster", "zapier", "ziina", "posthog", "supabase", "airbyte", "hightouch", "airwallex", "1password", "notion", "linear",
+         "mercor", "g2i", "handshake", "surge-ai", "cohere"]
