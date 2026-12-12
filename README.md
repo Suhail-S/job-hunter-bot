@@ -4,6 +4,29 @@ Searches job sites once a day and sends the new data / analytics jobs to Telegra
 that someone living in the UAE can take. Each job arrives as one message with buttons to apply, track it, or block
 the company.
 
+## Example run
+
+A dry run from the terminal (`./jobbot.sh run --dry-run`): it searches and prints, sends nothing and remembers nothing.
+In normal use the same jobs arrive in Telegram, one message each, with the buttons described under [Using it](#using-it).
+
+**1. It reads every site, then filters** by title, seniority, age and location:
+
+![Search stage](docs/screenshots/search.png)
+
+**2. What is left is what would be sent:**
+
+![Results](docs/screenshots/results.png)
+
+## Install
+
+Needs Python 3.11 or newer on Linux or macOS, and a Telegram account.
+
+```sh
+git clone https://github.com/Suhail-S/job-hunter-bot.git && cd job-hunter-bot
+pip install -r requirements.txt      # just `requests`
+./jobbot.sh run --dry-run            # try it before connecting Telegram
+```
+
 ## Set up (once)
 
 1. In Telegram, talk to **@BotFather**: `/newbot`, pick a name, copy the token it gives you.
